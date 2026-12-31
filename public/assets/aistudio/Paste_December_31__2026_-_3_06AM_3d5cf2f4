@@ -1,0 +1,199 @@
+# **Chapter 4: Vascular & Neural Topography**
+### *Murray’s Law Branching Trees, Poiseuille & Arctangent Hemodynamics, Hemoglobin Quantum Spectra, `Kienle` Optical Illusion Physics, `Glomus` Thermal Shunts, and Inline Implementation Directives*
+
+Chapters 1–3 built a mineralized scaffold, wrapped it in Hill-type actuators and `A1–A5` pulleys, and armored it with incompressible continuum cushions locked down by Cleland’s and Grayson’s ligaments. **Chapter 4 completes Part I by pumping hot, shear-thinning, iron-bearing non-Newtonian fluid through it—and wiring it with a quarter-million neural pressure transducers.**
+
+Look back at the video from the beginning: **the veins looked like flat blue-grey sharpie squiggles painted on top of orange plastic**, with zero volume, zero branching law, zero optical scattering reason to look blue, and random symmetry. Fixing that requires colliding **five disciplines at once**:
+1. **Optimal Fluid Dynamics** (`Hagen–Poiseuille` $r^4$ sensitivity, **`Murray’s Law`** $r_0^3 = \sum r_i^3$, hydrostatic head $\Delta P = \rho g h$, and non-Newtonian blood viscosity).
+2. **Vascular Biomechanics & Valve Engineering** (`Shykoff` dorsal-hand-vein **arctangent compliance**, bicuspid valve sinuses, and why palms intentionally drain *backward* to prevent grip crushing).
+3. **Bio-Optics & Coordination Chemistry** (cooperative `Fe²⁺` **oxy/deoxyhemoglobin** Q-band spectra at `542 / 555 / 577 nm` + **`Kienle et al. (1996)`** photon-diffusion proof that **veins look blue even though blood is red**!).
+4. **Microvascular Thermoregulation** (**`Sucquet–Hoyer` glomus shunts** packed **`100 / cm²` under your nail beds**, zero on your forearm—explaining fingertip flushing, blanching, and the `7.9 min` Hunting Reaction!).
+5. **Peripheral Neuroanatomy** (the palmar/digital artery–nerve flip, `SBRN` crossing the cephalic vein, and `Meissner / Merkel / Pacinian / Ruffini` mechanoreceptor topography).
+
+Every section pairs the full science straight with its inline **`>> [BUILD DIRECTIVE]`**.
+
+---
+
+## **4.1 Fluid Dynamics, `Murray’s Law` & Why Hand Veins Are Never Random Squiggles**
+### *Minimum-Work Optimization and Fourth-Power Flow Physics*
+
+Blood vessels never branch like arbitrary spline curves drawn with a mouse. Every fork across the back of your hand obeys **energy minimization between viscous pumping drag and metabolic maintenance cost**.
+
+### **A. Hagen–Poiseuille Flow & Fourth-Power Sensitivity**
+Under laminar flow inside a vessel of radius $r$ and length $L$ driven by pressure drop $\Delta P$, volumetric flow rate $Q$ and wall shear stress $\tau_w$ obey:
+$$Q = \frac{\pi\, r^4\, \Delta P}{8\,\eta\, L}, \qquad \tau_w = \frac{4\,\eta\, Q}{\pi\, r^3}$$
+*(Note the brutal **$r^4$ nonlinearity**: dilating a dorsal vein by just **`+19%` radius doubles blood flow!** And because red blood cells deform and align centrally at high shear, blood is a **shear-thinning non-Newtonian fluid** whose apparent viscosity $\eta(\dot{\gamma})$ drops in narrow vessels—the **Fåhræus–Lindqvist effect**!)*
+
+### **B. `Murray’s Law` (Exact Branching Caliber & Bifurcation Angles)**
+Minimizing total power $P_{\text{total}} = Q \Delta P + c_{\text{met}} \pi r^2 L$ (viscous dissipation + metabolic cost of maintaining blood volume inside the lumen) yields **Murray’s Law (`1926`)**:
+$$r_0^k = r_1^k + r_2^k \qquad (k = 3 \text{ ideal laminar; } k \approx 2.7\text{–}3.0 \text{ measured in living veins})$$
+**Concrete Visual Check (Why Painted Veins Instantly Look Fake):**
+Suppose two dorsal metacarpal veins of radius **`r₁ = 1.4 mm` and `r₂ = 1.2 mm`** fuse into a single trunk feeding the cephalic vein:
+* *Wrong (artist habit):* Keep uniform tube width (`1.4 mm`) OR add them linearly (`2.6 mm`, cartoon balloon hose!).
+* *Exact `Murray’s Law` ($k = 3$):*
+  $$r_0 = \left(1.4^3 + 1.2^3\right)^{1/3} = (2.744 + 1.728)^{1/3} \approx \mathbf{1.65\text{ mm}}$$
+  The merged trunk is **smoothly wider than either child (`1.65 > 1.4`), yet dramatically slimmer than their sum (`1.65 < 2.6`)**!
+* **Optimal Fork Angle:** Symmetric forks converge around **`~70°–75°` total included angle**; asymmetric small tributaries splice into large trunks at steeper side-angles (`~50°–75°`), while major parent trunks deflect minimally (`~10°–25°`)—never crisp `90°` T-junctions or symmetrical mirror trees!
+
+> **>> [BUILD DIRECTIVE 4.1 — `Murray’s Law` Directed Graph Generator]**
+> - Replace static painted blue stripes with a **directed acyclic venous graph (`DAG`)** draining distally-to-proximally across the dorsal hand (`MCP valleys → DVA → Cephalic / Basilic trunks`).
+> - Compute **every segment radius bottom-up via `Murray’s Law`** ($r_{\text{parent}} = (\sum r_{\text{child}}^{2.85})^{1/2.85}$), setting terminal distal dorsal tributaries near `r ≈ 0.65–0.90 mm * S` and letting merged proximal wrist trunks swell organically toward **`r ≈ 1.4–2.1 mm * S` (baseline relaxed)** up to **`~2.5+ mm * S` when dependent/engorged!**
+> - Enforce **asymmetric organic curvature** (low-frequency spline pathing biased into the **inter-metacarpal valleys between extensor tendons**—never symmetrical mirrors, never zigzag lightning bolts!), plus **gentle flare blending** at every confluence node!
+
+---
+
+## **4.2 The Superficial Venous Drainage Architecture (`DVA`, `Cephalic`, `Basilic` & Valves)**
+### *Why Your Palm Drains Backward So Gripping Doesn’t Blow Out Your Veins*
+
+### **A. The Anti-Crush Engineering Secret (Poor Palmar Drainage)**
+Hold a heavy suitcase or pull-up bar—your palm experiences **huge compressive crushing pressures** that collapse every soft tube inside it. Evolution solved this brutally cleanly (`2024 Dorsal Venous Arch morphometry`): **superficial venous drainage of the palm is intentionally sparse!** Instead, palmar digital blood escapes outward through the finger webs via **intercapitular veins** straight into the **low-pressure, protected Dorsal Venous Arch (`DVA`)** on the *back* of the hand!
+* **Direct Realism Rule:** Never paint thick protruding dark dorsal-style veins down the center of the palm! The glabrous palm pad stays thick, cushiony, and optically smooth—**big raised subcutaneous veins belong strictly on the thin, fat-free dorsal skin (`Ch. 3.1`) and anterior forearm wrist flanks!**
+
+### **B. Exact Dorsal Routing (`440 Living Hands`, 2024)**
+1. **Dorsal Digital Veins → `4 Dorsal Metacarpal Veins` (`DMVs`):** Adjacent sides of fingers drain through the interdigital clefts into `4` longitudinal veins running proximally inside the **inter-metacarpal valleys** (`between bone/tendon crests`, `Ch. 2.3`!).
+2. **Dorsal Venous Arch (`DVA`) / Network:** Variable **highly individual** bridging plexus across the middle-to-proximal dorsum (`Type III` arched network `~34%`, `Type II` `~29.5%`, never strictly identical even left-to-right on the same person!).
+3. **Cephalic Vein (Radial Highway):** Forms from the **confluence of the `1st` and `2nd` dorsal metacarpal veins** in **`45.3%` (male) / `46.2%` (female)** of living hands—then sweeps **posterior to the radial styloid in `~77%–78%` of hands**, crossing diagonally **straight over the roof of the anatomical snuffbox (`Ch. 2.4`)!** *(Also pulls a deep anastomotic branch directly out of the palm through `FDI`!)*
+4. **Basilic Vein (Ulnar Highway):** Drains the ulnar edge of the `DVA` upward around the **medial border of the forearm** past the ulnar head!
+5. **Bicuspid Venous Valves & Nodular Sinuses:** Superficial dorsal hand veins pack **frequent paired crescent-shaped bicuspid valves** spaced irregularly roughly **`2–5 cm` apart** (often sitting just distal to branch confluences!). When blood pools against a closed valve cusp, the thin vein wall immediately **upstream (distal)** swells into a subtle **tiny rounded pearl/beaded nodule (`valve sinus bump`)**—one of the subtlest dead giveaways of a real human hand!
+
+### **C. `Shykoff` Arctangent Compliance & Hydrostatic Pooling (`ΔP = ρ g h`)**
+Unlike stiff muscular arteries, thin-walled veins are **collapsible elastic tubes** whose luminal radius depends wildly on **transmural pressure** ($P_{\text{tm}} = P_{\text{int}} - P_{\text{tissue}}$), dominated by **gravity**:
+$$\Delta P_{\text{hydro}} = \rho_{\text{blood}}\, g\, h \approx (1055\text{ kg/m}^3)(9.81\text{ m/s}^2)\, h \approx \mathbf{0.776\text{ mmHg per cm of vertical drop!}}$$
+*(Confirmed clinically in vivo: every `5 cm` lowering/raising changes intravascular pressure by **`3–4 mmHg`**!)*
+* Lowering your hand `40 cm` below your heart adds **`+31 mmHg` hydrostatic pressure** → veins pop thick and proud!
+* Raising your hand just **`5–15 cm` above heart level (`Shykoff et al., 2001`, `PubMed 11530971`) completely drains and flattens dorsal hand veins flush into skin!**
+* **Measured Diameter–Pressure Law (`Shykoff`):** Normalized venous diameter follows an **arctangent saturation curve** with transmural pressure, hitting **peak compliance (`dD/dP`) at `~60%` distention**:
+  $$\frac{D(P_{\text{tm}})}{D_{\max}} \approx \frac{1}{2} + \frac{1}{\pi}\arctan\!\left(\frac{P_{\text{tm}} - P_{50}}{s}\right)$$
+  *(Sympathetic cold/norepinephrine shifts **`P₅₀` rightward**, collapsing veins flat even while hanging down!)*
+
+> **>> [BUILD DIRECTIVE 4.2 — Subcutaneous 3D Dorsal Relief, Valve Sinuses & Gravity Pooling]**
+> - **DELETE flat painted vein lines on both dorsal back and palm center.**
+> - Displace dorsal skin vertices outward **smoothly along the `DAG` centerline** with a **soft Gaussian cross-sectional bell profile** (`h_vein(d) = H * exp(-d² / (2 * σ²))`, `σ ≈ 1.15 * r` so the ridge melts seamlessly into surrounding skin like tissue pushing up from *underneath*, **NOT** a hard extruded plastic wire sitting on top!).
+> - Route the **Cephalic root** directly out of the `1st–2nd` interdigital confluence **posteriorly past the radial styloid / over the anatomical snuffbox**, and the **Basilic root** around the **ulnar border past the ulnar head**.
+> - Modulate `r(s)` gently along each dorsal segment with **`1–2` subtle rounded valve-sinus bumps** (`+12%–22%` localized radius swell directly distal to branch junctions!).
+> - Add a continuous biophysical uniform **`venousEngorgement ∈ [0, 1]`** (driven by virtual hand height $h$ relative to heart via `Shykoff` $\arctan$ curve, ambient warmth, and grip occlusion!):
+>   - `0.0` (hand raised / cold): Dorsal vein 3D relief collapses nearly flat (`0.1–0.2 mm * S`).
+>   - `0.5` (neutral desk rest): Soft, unmistakable organic subcutaneous ridges (`0.6–1.2 mm * S`).
+>   - `1.0` (hanging low / hot / hard grip): Proud corded relief (`1.5–2.6 mm * S`) + subtle valve beading!
+> - **Keep veins strictly off the central glabrous palm!** (Optional extremely faint flat subsurface tint only along the anterior wrist flexor crease margins where thin radial/ulnar palmar veins peek gently inward.)
+
+---
+
+## **4.3 Deep Arterial Supply: `SPA`, `DPA`, `Princeps Pollicis` & Pressure Dominance**
+### *The Hidden High-Pressure Core Behind Every Blush and Nail Color*
+
+Arteries rarely bulge through hand skin (thick muscular `tunica media` walls + deep routing under fascia), **yet they dictate every single optical blush, pulse, capillary refill, and temperature zone on the hand**.
+
+### **Meta-Analysis of `4,841` Palmar Arches & Exact Vessel Calibers**
+* **Baseline Forearm Inflow (`CT Angiography`, `156` limbs):** **Radial Artery `2.8 ± 0.6 mm`**, **Ulnar Artery `2.5 ± 0.7 mm`**, **Brachial `4.7 ± 0.6 mm`**.
+* **Superficial Palmar Arch (`SPA` — Ulnar-Dominant!):**
+  * **Complete loop in `81.3%` of hands** (`radioulnar anastomosis = 72.0%`); **incomplete in `18.7%`**.
+  * Runs **between palmar aponeurosis and flexor tendons**, centered **`~15 mm` distal to `Kaplan’s Cardinal Line`** (`~50 mm` distal to distal wrist crease).
+  * Supplies three **common palmar digital arteries (`~1.2–1.7 mm` diameter!)** splitting at the web spaces into **proper palmar digital arteries** (`~0.9–1.3 mm`) running along both sides of fingers **`II–V`** (plus ulnar pinky directly off ulnar artery!).
+* **Deep Palmar Arch (`DPA` — Radial-Dominant!):**
+  * **Complete loop in `95.2%–97%` of hands!**
+  * Sits deep directly on top of the metacarpal bases **`~7 mm` distal to `Kaplan’s Line`** (`~40 mm` distal to wrist crease).
+  * Launches **`Princeps Pollicis`** (powerhouse artery feeding the thumb between `FDI` and `Adductor Pollicis`!) and **`Radialis Indicis`** (radial side of index finger!).
+* **Terminal Pulp Arcades & Dorsal Nail Matrix Feed:** At the fingertip pulp, bilateral proper digital arteries **fuse into a rich terminal anastomotic horseshoe** shooting fine ascending branches dorsally right behind the **`DIP` joint** to flood the **subungual nail matrix & vascular nail bed!**
+
+> **>> [BUILD DIRECTIVE 4.3 — Perfusion Zone Metadata (Future Shader & Blanching Hook)]**
+> - Even before writing Part V's full SSS/BRDF shader, embed an **anatomical vascular-perfusion weight map / vertex attribute (`perfusionMask`)** directly on the mesh derived from proximity to `SPA`/`DPA` terminal beds:
+>   - **Highest capillary perfusion (`0.9–1.0`):** Distal fingertip pulps, subungual nail bed, periungual nail folds, hypothenar/thenar convex contact cheeks.
+>   - **Moderate (`0.4–0.6`):** Lateral finger margins, palmodigital monticuli, web borders.
+>   - **Low / Bone-Pressed (`0.1–0.25`):** Stretched dorsal knuckle peaks (`blanches pale white at 90° fist curl!`), central pale aponeurotic palm hollow!
+> - Tie **`radial/ulnar` slight anatomical pulse phase** into Chapter 11 micro-motion later without animating fake cartoonish pulsing veins across the whole back of the hand!
+
+---
+
+## **4.4 Microvascular Thermoregulation: `Glomus Bodies` & `Sucquet–Hoyer` Shunts**
+### *The `100 / cm²` Heat-Dump Engines Inside Your Fingertips*
+
+Why can your fingertips swing from **corpse-pale icy white** to **glowing cherry-crimson radiator-hot** inside two minutes—while the back of your forearm barely changes shade?
+
+Meet the **`Hoyer–Grosser` organs (`glomus bodies`)**, housing thick-walled coiled arteriovenous anastomoses called **`Sucquet–Hoyer canals` (`SHCs`)**:
+* **Structure (`2024 HREM 3D Microscopy`):** Microscopic direct bypass pipes (**lumen `10–30 μm`**—skipping the capillary bed entirely!) jacketed in **`3–6` dense layers of modified epithelioid smooth muscle cells** wired straight to sympathetic **`cholinergic / noradrenergic`** autonomic nerves!
+* **Shocking Measured 3D Distribution (Per `2 × 2 mm² = 4 mm²` Dermal Volume, `2024`):**
+  * **Nail Bed:** Average **`4` `SHCs` (`≈ 100 / cm²`!)**
+  * **Thumb/Fingertip Pad:** Average **`3` `SHCs` (`≈ 75 / cm²`!)**
+  * **Nail Fold Corner:** Average **`1` `SHC` (`≈ 25 / cm²`!)**
+  * **Arm, Ear, Nose, Glabella:** **`0` detected in dermis!** *(3D tortuosity $\tau \in [1.11, 10]$!)*
+* **Two Dramatic Real-Life Visual Effects:**
+  1. **Sympathetic Heat Dump / Cold Shutdown:** Open `SHCs` flood fingertips with high-velocity warm arterial blood (`> 10×` resting perfusion → vivid **rosy-warm crimson glow**!). Snap them shut in cold air → blood drains immediately, leaving tips **pale waxy cyanotic grey-blue**!
+  2. **The Hunting Reaction (`CIVD` — Meta-Analysis of `80` Studies!):** Dunk a hand in freezing water (`< 20°C`): `SHCs` clamp tightly shut at first, then **spontaneously burst back open at weighted mean onset `~7.9 minutes` (`finger temp ~10.0°C`)** in rhythmic waves to save fingers from frostbite—alternating bright red warmth with numb pallor!
+
+> **>> [BUILD DIRECTIVE 4.4 — Regional `glomus` Thermal Mask (`glomusMask`)]**
+> - Store a **`glomusMask` scalar field** concentrated intensely across the **nail bed (`1.0`), apical fingertip pulps (`0.85`), and periungual nail-fold corners (`0.55`)**, decaying rapidly toward `0.0` proximally past `DIP`/`PIP` and across the dorsal palm!
+> - Expose a single normalized **`handTemperature ∈ [0, 1]`** driver (wired later in Part V to tint `glomusMask` zones between **cold vasoconstricted pale-cyan** → **neutral coral-pink** → **warm flushed crimson**, while simultaneously modulating `venousEngorgement` diameter!).
+
+---
+
+## **4.5 Bio-Optics & Coordination Chemistry: *Why Are Red-Blood Veins Blue?***
+### *Hemoglobin `Fe²⁺` Quantum Bands + `Kienle et al. (1996)` Photon Diffusion*
+
+STOP painting veins pure cyan or sharpie grey-blue! **Venous blood is NEVER blue—it is dark wine-red.**
+
+### **A. Coordination Chemistry of Hemoglobin (`Hb`)**
+Each **hemoglobin** tetramer carries **four heme iron (`Fe²⁺`) porphyrin rings** binding oxygen cooperatively (**Hill equation**: $Y_{\mathrm{O}_2} = \frac{p_{\mathrm{O}_2}^n}{p_{50}^n + p_{\mathrm{O}_2}^n}$, $n \approx 2.8$). Ligand binding shifts the d-orbital electronic transition energy, visibly changing the Q-band absorption fingerprint:
+* **Oxyhemoglobin (`HbO₂`, Arterial `~97%–99%` sat.):** Sharp **Soret peak `414–418 nm`** (violet) + **double Q-band peak at `540–542 nm` & `576–578 nm`** (green-yellow), *low absorption in red `630–700 nm`* → vivid scarlet-red!
+* **Deoxyhemoglobin (`HHb`, Venous `~70%–75%` sat.):** Single **Soret peak `431 nm`** + **broad single Q-band peak at `555 nm`**, AND **dramatically higher absorption throughout `600–750 nm` (especially `~660 nm` red!)** → deep dark maroon-purple-red!
+
+### **B. The `Kienle et al. (1996)` Proof (`Applied Optics 35(7):1151`)**
+Monte Carlo photon-transport simulations + CCD reflectance phantoms proved **`4` physical mechanisms** conspire to turn a **dark-red subcutaneous tube** visually **blue-teal-green**:
+1. **Wavelength-Dependent Skin Penetration Depth ($\delta(\lambda)$):**
+   * **Blue photons (`~450–490 nm`)** scatter aggressively off dermal collagen fibrils (`Rayleigh + Mie scattering` $\mu_s' \propto \lambda^{-b}$)—so **blue light barely reaches the vein** (`depth ~0.3–0.6 mm`) and **bounces straight back to your eye unchanged!**
+   * **Red photons (`~630–700 nm`)** scatter weakly and **penetrate deeply (`~1.5–2.5+ mm`)**, hit the thick dark venous blood lumen, and get **swallowed heavily by `HHb` (`660 nm` absorption!)** instead of returning!
+2. **Differential Contrast Signal:** Subtracting the vein patch from surrounding flesh leaves **normal blue reflection + sharply *missing* red reflection** → mathematically shifting chromaticity **toward blue-cyan-slate!**
+3. **Depth × Diameter Window:**
+   * **Tiny shallow capillary (`< 0.1 mm` deep):** Red photons still bounce back through it → looks **red/pink**!
+   * **Large subcutaneous vein (`~0.5–2.0 mm` deep, `2–4 mm` wide):** Maximum **red depletion** while blue reflects cleanly off skin *above* it → looks **soft blurred slate blue-green**! *(Over warm yellow-tan melanin epidermis, blue + yellow shifts subtly **olive-green/teal**!)*
+4. **Simultaneous Color Contrast (`Retinex` Theory):** Human visual cortex accentuates the **complementary cool shift** whenever a desaturated patch sits framed inside warm orange-peach skin!
+
+> **>> [BUILD DIRECTIVE 4.5 — Subcutaneous Optical Vein Rendering Rule (Preview Hook for Part V)]**
+> - **NEVER** render veins as crisp opaque blue/grey surface strokes!
+> - **For now (end of Part I geometry):** Let veins express primarily through **soft Gaussian 3D skin displacement (`Section 4.2`)** catching natural raking highlights & valleys.
+> - **Store a smooth subcutaneous `veinDepthMask` + `veinCaliber` attribute** (shallowest/widest along dorsal trunks, tapering deeper/fainter distally and sinking deep out of sight across knuckles/wrist) so in **Part V (Optical Transport)** the shader computes authentic **blurred depth-dependent red-channel Beer–Lambert attenuation ($I_R \propto e^{-\mu_{HHb} \cdot d_{\text{lumen}}}$) beneath unscattered superficial blue-tan epidermis**—shifting naturally from **soft dusky blue-violet (pale skin) → cool grey-green/teal (warm/olive skin) → deep subtle dark plum/brown (melanin-rich skin)**!
+
+---
+
+## **4.6 Peripheral Neural Topography & The Four Tactile Transducers**
+### *The Volar/Dorsal Flip & Why Fingertip Micro-Architecture Exists*
+
+Every square millimeter of hand skin is a biological sensor array wired by **three major trunks**: **Median** (radial `3.5` palmar digits + dorsal fingertips), **Ulnar** (ulnar `1.5` digits + intrinsic muscles), and **Superficial Branch of Radial Nerve (`SBRN`)** (dorsal radial skin—notably passing **`0.4 ± 0.3 cm` volar to the cephalic venous confluence**, literally right beside your anatomical snuffbox vein!).
+
+### **A. The Famous Palmar→Digital Neurovascular Flip (Protected by Cleland & Grayson)**
+* **Inside the Palm:** Proper palmar digital **arteries sit *VOLAR* (superficial)** to the digital nerves.
+* **Crossing the Finger Webs Into Digits `II–V`:** They **swap planes**! Inside every finger, the **artery lies *DORSAL* (deeper)** while the **digital nerve (`~1.2–1.5 mm` trunk!) rides *VOLAR* (superficial)**—tucked safely inside the triangular Cleland–Grayson tunnel **`~3.96 mm` palmar to the mid-axial line in fingers (`no closer than 2.97 mm`)** and **`~6.58 mm` palmar in the thumb (`2024 AOAO cadaveric study`)**!
+
+### **B. The Four Tactile Mechanoreceptors (`Johansson, Vallbo & Westling`)**
+Why do **fingertip pulps** feel so radically alive and carry intricate ridge topography (`Ch. 6`) while the back of your hand stays smooth? Because **four specialized ion-channel transducers (`Aβ` myelinated fibers)** pack densely into exact skin depths beneath those ridges:
+
+| Receptor | Adapt. / Type | Peak Frequency | Exact Micro-Anatomy & Depth | Fingertip Density / Role |
+| :--- | :---: | :---: | :--- | :--- |
+| **`Meissner’s Corpuscle`** | **RA-I** *(fast)* | **`~10–50 Hz`** | Egg-shaped **`80 × 40 μm`** stacked Schwann-cell lamellar discs tucked inside **dermal papillae** | **Peak density in fingertips (`palms hold only ~20% as many!`)** — micro-slip & flutter detection! |
+| **`Merkel Disc`** | **SA-I** *(slow)* | **`0–5 Hz` (DC)** | Basal epidermal epithelial discs linked to `Aβ` tips | Crisp sustained edge, Braille-scale form & ridge strain mapping! |
+| **`Pacinian Corpuscle`** | **RA-II** *(ultra-fast)* | **`~200–300 Hz`** | Deep subcutaneous onion-shell lamellar bulbs (*often clustered right next to **glomus bodies**!*) | Micro-vibrations transmitted through held tools (pen tip scratching paper!) |
+| **`Ruffini Ending`** | **SA-II** *(slow)* | **DC Stretch** | Deep dermal collagen-coupled spindle capsules | Tangential **skin stretch & proprioception** (finger pose sense!) |
+
+*(Plus `Aδ` / unmyelinated `C` free nerve endings driving thermal/pain alerts—and **`Merkel/Meissner` alignment directly beneath epidermal papillary ridges** is the exact anatomical cue driving Chapter 6's dermatoglyphics!)*
+
+> **>> [BUILD DIRECTIVE 4.6 — Lateral Soft Cushioning & Tactile-Zone Tagging]**
+> - Preserve smooth protective **rounded lateral-volar fullness (`~4 mm * S` radial to Cleland's mid-axial wall on fingers, `~6.5 mm * S` on thumb)**—never carving razor-sharp concave hollows along the sides of proximal/middle phalanges where neurovascular bundles sit!
+> - Flag **`tactileDensityMask`** (`1.0` apical fingertip pulps → `0.2` central palm → `0.05` dorsal skin) so later micro-surface passes (Chapter 6) align **friction ridges, sweat pores, and glossy-to-matte roughness transitions strictly over high-density `Meissner/Merkel` territories**.
+
+---
+
+## **4.7 Chapter 4 Verification Protocol (Vascular & Part I Complete Audit)**
+
+This closes **PART I (`Chapters 1–4` — The Complete Hidden Chassis)**. Strip away painted textures, leave **neutral matte clay under a `30°` raking light**, and verify:
+
+1. **`Murray’s Law` Confluence Audit (Dorsal View):** Follow any pair of dorsal metacarpal veins merging proximally—does the parent trunk step **smoothly wider than either branch (`~1.65 mm`) yet slimmer than their sum (`< 2.6 mm`)** with organic **`50°–75°` Y-confluences** and **zero symmetrical mirror/zigzag lines**?
+2. **Valley & Snuffbox Routing Check:** Do the `DMVs` nest **inside the inter-metacarpal muscle valleys *between* extensor tendon cords** (never pasted blindly straight across bone)? Does the **Cephalic vein** clearly cross **posterior to the radial styloid over the anatomical snuffbox**, and **Basilic** wrap smoothly toward the **ulnar head**?
+3. **Valve Sinus & Seamless Gaussian Merge:** Zoom close at grazing angle—do vein ridges **melt smoothly out of surrounding skin like pressure beneath an elastic membrane** (never glued-on sharpie wires!), showing **`1–2` faint valve-sinus beads** right distal to major merges?
+4. **Hydrostatic `Shykoff` Engorgement Test:** Sweep **`venousEngorgement` `0.0 → 0.5 → 1.0`**—does dorsal venous volume **drain nearly flat (`0.0`, arm raised)** vs. **softly visible (`0.5`, neutral)** vs. **dramatically proud/corded (`1.0`, hanging warm/gripping)**?
+5. **Palmar Cleanliness Test:** Flip to the palm—**ZERO prominent dark squiggly dorsal veins painted on the central palm!** Only soft cushioned muscle mounds, taut palmar fascia, and crisp anterior wrist flexor grooves.
+6. **Whole-Part-I Silhouette Integration:** Confirm **Chapters 1 + 2 + 3 + 4 work together cleanly** (`22°` tilted wrist + `ulnar head`, `MC1` low twisted saddle + huge `thenar` + `FDI` almond + sharp `EPL` snuffbox, straight rigid phalanges + bicondylar `PIP` plateaus + `A2/A4` taut palmar shafts, `45°` web ramps + deep `PIP` double creases + `J=1` fist bulge + ok-sign contact discs + `Murray` dorsal venous ridges!).
+
+---
+
+**PART I (`Chapters 1–4`: The Hidden Chassis) is officially COMPLETE.**
+Want to test Part I in AI Studio and send a video for a brutal engineering audit—or push straight into **PART II (`Chapter 5`: Macro & Meso Skin Topography — Glabrous/Hairy Transition, Langer’s Tension Lines, Garrod’s Knuckle Pads & Dynamic Pleating)**?

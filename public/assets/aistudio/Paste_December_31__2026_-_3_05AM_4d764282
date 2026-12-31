@@ -1,0 +1,237 @@
+# **Chapter 2: Myology, Tendons & the Pulley System**
+### *Molecular Motors, Type I Collagen Cables, Hill-Type Mechanics, Landsmeer Excursion Geometry, and Inline Implementation Directives*
+
+If Chapter 1 built the `15 GPa` mineralized steel frame, **Chapter 2 wires the winches, braided cables, guide rings, and fleshy actuators that turn dead architecture into a weapon, a violin bow, and a velvet brush at the same time**.
+
+Every recognizable ridge, mound, pit, and tension wave on a living hand—the plump teardrop thumb pad encroaching past the palm centerline, the almond cushion popping out behind your thumb web, the guitar-string cords fanning straight into your knuckles, the sharp triangular shadow behind your radial wrist, and the crisp square folding segments of a fist—emerges from **four intertwined physical systems**:
+1. **Biochemistry & Molecular Mechanics** (ATP-driven actomyosin cross-bridges shrinking muscle sarcomeres; quarter-staggered Type I collagen cables sliding on decorin-lubricated fibrils).
+2. **Musculotendon Continuum Math** (Hill-type force–length–velocity actuators, PCSA force scaling, constant-volume pennation rotation $\alpha$ driving muscle bulge perpendicular to bone).
+3. **Differential Cable-Routing & Pulley Geometry** (Landsmeer excursion laws $M(\theta) = dE/d\theta$, `36×` pulley force spikes in crimp grips, Camper's chiasm slip kinematics, and the paradoxical "floating" lumbricals).
+4. **Cadaveric & Ultrasound Morphometry** (exact `mm`-scale pulley widths, `2,060`-hand meta-analysis extensor linkages, and `7:1` thenar-to-hypothenar carpal roof coverage).
+
+Every section below pairs the complete scientific theory directly with its inline **`>> [BUILD DIRECTIVE]`** so AI Studio builds the exact mechanics, geometry, and pose-driven bulges right where the physics lives.
+
+---
+
+## **2.1 Molecular Motors, Hill-Type Mechanics & The Extrinsic/Intrinsic Split**
+### *Why Forearms Carry the Weight While Fingers Stay Razor-Thin*
+
+### **A. Biochemistry of Force & Tendon Chemistry**
+A human hand achieves brutal grip force without swelling into a boxing glove because evolution decoupled **molecular motor mass** (forearm) from **force transmission lines** (hand):
+
+* **The Actomyosin Motor (Muscle Belly Chemistry):** Each sarcomere converts chemical energy from **ATP hydrolysis** ($\mathrm{ATP} + \mathrm{H_2O} \to \mathrm{ADP} + \mathrm{P_i} + \Delta G$, roughly `~50 kJ/mol` in living cells) into mechanical force. Action-potential **$\mathrm{Ca}^{2+}$** release floods **troponin C**, shifting **tropomyosin** off actin binding sites so myosin heads execute a **`~5–10 nm` lever-arm power stroke** before releasing via fresh ATP, damped against passive recoil by the giant spring protein **titin**.
+* **The Hierarchical Cable (Tendon Chemistry):** Normal digital tendons are **`60%–85%` dry weight Type I collagen**—the highest matrix-to-cell ratio of almost any vertebrate tissue! Quarter-staggered tropocollagen rods form banded fibrils (`67 nm` D-period stripes), stabilized and tuned by trace specialists:
+  * **Type III collagen:** Rapid-crosslink emergency scaffold (increases in repaired/scarred tendon).
+  * **Type V collagen:** Fibril diameter governor.
+  * **Type XII collagen & Decorin (proteoglycan):** **Molecular dry-lube!** Promotes smooth inter-fibrillar slippage so curved tendons glide cleanly around tight knuckles.
+  * **Aggrecan (proteoglycan):** Traps negative-charge water molecules where tendons compress inside rigid pulleys (preventing crush collapse!).
+  * **Elastin & Tenascin-C:** Recoil elasticity ensuring slack tendons snap straight back cleanly without permanent stretching.
+* **Crimp & Nonlinear Tendon Elasticity:** Unloaded tendon collagen fibers sit in microscopic helical waves (**crimp**). Pulling `0%–2%` strain straightens the crimp (**toe region**); **`2%–4%` strain** is the entire physiological working linear zone (inter-molecular triple-helix glide); beyond `~4%–8%`, fibrils tear! Ultimate failure load of an intact human **FDP tendon insertion** averages **`263–548 N`** (~`27–56 kg` of dead weight on **one single finger!**).
+
+### **B. The Hill-Type Muscle Equation & Constant-Volume Bulging**
+To predict mathematically how hard and **how thick** a muscle belly becomes when contracting, biomechanics couples an active **contractile element (`CE`)**, a parallel elastic shell (`PE`), and a series elastic tendon (`SE`) oriented at **pennation angle $\alpha$**:
+$$F_{\text{tendon}} = \left[\,a(t)\, F_0^{\max}\, f_l(\tilde{l}_m)\, f_v(\tilde{v}_m) + F_{\text{PE}}(\tilde{l}_m)\,\right]\cos\alpha$$
+where maximum isometric force scales strictly with **Physiological Cross-Sectional Area (`PCSA`)** and skeletal muscle specific tension $\sigma_{\max} \approx 35\text{–}137\text{ N/cm}^2$ (`~30–60 N/cm²` standard for upper-limb models):
+$$F_0^{\max} = \sigma_{\max} \cdot \mathrm{PCSA}, \qquad \mathrm{PCSA} = \frac{V_{\text{muscle}}}{L_f} = \frac{m_{\text{muscle}}}{\rho_{\text{muscle}}\, L_f} \quad (\rho \approx 1.06\text{ g/cm}^3)$$
+
+**The Secret Shape Law of Living Muscle Bulge:** Living muscle is incompressible ($\det\mathbf{F} = 1$, `~75%` water). As muscle fibers shorten along length $L_f$ and crank upward toward a steeper pennation angle $\alpha$ (for example, human elbow flexor pennation shifts nonlinearly from **`~9°` relaxed → `~25°` at max isometric contraction!**), **belly thickness perpendicular to the bone surges outward** while axial length shrinks:
+$$t_{\text{belly}} = L_f \sin\alpha, \qquad \Delta t > 0 \quad \text{as } L_f \downarrow,\; \alpha \uparrow$$
+Meanwhile, **zero muscle bellies exist past the `MCP` knuckles**: distally, fingers are purely bone + tendon + pulley + fat + skin!
+
+> **>> [BUILD DIRECTIVE 2.1 — Muscle-Tendon Structural Separation & Bulge Law]**
+> - Enforce a hard architectural boundary at the **`MCP` knuckle line (`II–V`)**: **zero muscle belly volume may extend distal to `MCP`**. All digital soft-tissue bulk distal to `MCP` belongs exclusively to tendon ribbons, sheaths, and Chapter 3 fibro-adipose pads.
+> - Drive every intrinsic hand muscle bulge (`Thenar`, `Hypothenar`, `FDI`, `Adductor`) with a **constant-volume activation parameter $a \in [0, 1]$** linked directly to pose joint angles: as origin-to-insertion chord length $L(t)$ shortens (`s = L(t)/L_0`), scale peak perpendicular radial thickness inversely (`t_scale = 1 / sqrt(clamp(s, 0.72, 1.15))`) plus an isometric tension stiffening term (`+ k_iso * a * sin(α)`), **never inflating length and thickness at the same time**.
+
+---
+
+## **2.2 The Three Palmar Muscle Cushions & The `7 : 1` Carpal Roof Asymmetry**
+### *Killing the Flat Board Palm Forever*
+
+High-resolution *in vivo* ultrasound of the distal carpal tunnel (`PMC 2021`, 20 healthy wrists) uncovered an astonishing geometric rule that **immediately breaks flat-slab CG palms**: **`61.0% ± 7.5%`** of the entire transverse carpal ligament (`TCL`) width is physically blanketed by intrinsic muscle bellies—**and the coverage is wildly lopsided (`7 : 1`!)**:
+* **Thenar muscle coverage over `TCL`:** **`11.9 ± 1.8 mm`** (sweeping deeply all the way across toward palm midline!)
+* **Hypothenar muscle coverage over `TCL`:** **`1.7 ± 0.8 mm`** (hugging tightly along the ulnar wall!)
+
+### **A. Thenar Eminence (`Thumb Ball` — Median Nerve, Recurrent Branch)**
+Three stacked muscles wrapping **`MC1`** from the `TCL`/trapezium/scaphoid into the thumb:
+1. **`Opponens Pollicis` (`OP`, deepest):** Covers the entire anterior-radial surface of `MC1`; executes internal axial rotation (pronation) during opposition.
+2. **`Abductor Pollicis Brevis` (`APB`, superficial lateral):** Forms the round outer crest; ultrasound thickness of `APB` **alone** reaches **`~12.9–14.3 mm`** in healthy adult females (`even thicker in male palms!` — `Sgardelis & Giddins, JHS Eur 2025` MRI confirms men hold significantly thicker palmar soft tissue than women even after normalizing for hand size!).
+3. **`Flexor Pollicis Brevis` (`FPB`, medial border):** Borders the central hollow; splits into superficial (*median*) & deep (*ulnar*) heads wrapping the radial sesamoid.
+
+* **Surface Shape:** A bold, proud **teardrop dome** anchored flush at the distal wrist crease and extending distally **`~55–62%` of palm height**, curving abruptly inward along the radial palm midline (`thenar/life-line crease`). Superficial thenar muscle mass measures roughly **`~2×` thicker than the hypothenar belly** (`~14 mm` vs `~7 mm` muscular thickness; total pad depth from `MC1` dorsal shaft to anterior palmar skin **`~21–32 mm`** in adult hands!).
+
+### **B. Hypothenar Eminence (`Pinky Edge` — Deep Ulnar Nerve)**
+Three slender muscles sheathing **`MC5`** plus one weird skin-wrinkling oddball:
+1. **`Abductor Digiti Minimi` (`ADM`, ulnar knife-edge):** Originates directly off the protruding **pisiform heel bone** (`Ch. 1.2`) and pads the outer border overhanging laterally past `MC5`!
+2. **`Flexor Digiti Minimi Brevis` (`FDMB`, radial rim).**
+3. **`Opponens Digiti Minimi` (`ODM`, deepest):** Pulls `MC5` forward to deepen the transverse palmar cup!
+4. **`Palmaris Brevis` (Subcutaneous Dimpler):** A paper-thin rectangular vestigial muscle sheet floating *directly inside palmar subcutaneous fat* anchored to the palmar aponeurosis—**contracts automatically during hard ulnar grip, puckering tiny vertical dimples right down the hypothenar edge!**
+
+* **Surface Shape:** A longer, **slimmer loaf/ridge** (`~65–75%` of palm height), **roughly half the peak thickness** of the thenar ball, running continuously from the pisiform straight up to the pinky palmodigital base.
+
+### **C. Adductor Pollicis (The Hidden Structural Wedge)**
+A massive deep triangular fan (`oblique head` off capitate/`MC2–3` base + `transverse head` straight off palmar `MC3` shaft!) shooting straight sideways into the ulnar base of `PP1` + ulnar sesamoid. Together with the **`1st Dorsal Interosseous`**, it is the **primary powerhouse of human pinch**—filling the deep pocket between thumb and palm from the front so the thumb web forms a **thick triangular meat bridge**, never a thin bat wing!
+
+### **D. Central Palmar Hollow & The Lumbrical Paradox**
+* Between the towering thenar teardrop and slimmer hypothenar loaf sits a **true concave triangular depression** (*central hollow of the palm*, armored superficially by the palmar aponeurosis).
+* **The Four Lumbricals ("A Father Carrying a Child"):** Smallest `PCSA` of all intrinsic hand muscles, yet packed insanely densely with **muscle spindles** (high-resolution position/velocity feedback sensors!). Unique in the entire human body, **they have ZERO bone origin**: each originates **straight off the moving `FDP` tendon** inside the palm and runs radially up past the palmar edge of the **deep transverse metacarpal ligament** (`MCP` **flexor** side!) before inserting straight onto the **radial lateral band of the extensor hood** (`PIP/DIP` **extensor** side!).
+  * *Biomechanical genius (`Leijnse et al.`):* Contracting a lumbrical simultaneously **pulls `FDP` distally (unloading fingertip flexion drag!)** while **pulling the extensor hood tight (straightening `PIP` and `DIP`)**—acting as a **quasi mono-articular `PIP` extensor / "`FDP` deflexor"**! That is why **only humans** can smoothly paint a straight line holding a brush with flat straight fingers bent `90°` at the knuckles!
+
+> **>> [BUILD DIRECTIVE 2.2 — Asymmetric Palmar Cushion Heights & `7:1` TCL Coverage]**
+> - Sculpt the **Thenar Eminence** as a high teardrop ellipsoid anchored along `MC1` (`Wrist → ~58% palm height`) with **medial overlap sweeping inward `~12 mm * S` past the radial carpal tunnel wall** (`covering >50% of palm width at wrist!`), peaking **`~21–30 mm * S`** total palmar-to-dorsal thickness from the back of `MC1`!
+> - Sculpt the **Hypothenar Eminence** as a slender elongated ridge anchored at the **pisiform** (`Wrist → ~70% palm height`), hugging tightly inward (`only ~2 mm * S` overlap across `TCL`!), projecting **`~3–5 mm * S` laterally past `MC5` bone edge** (`ulnar overhang`), at **half the muscular depth** of the thenar peak!
+> - Fill the **Adductor Pollicis deep wedge** spanning `MC3 → ulnar PP1` behind the thumb web, and carve a **true concave sunken triangular basin (`~3–6 mm * S` recessed relative to flanking ridge crests)** dead center across the palm.
+> - Tie **`Palmaris Brevis`** subtle micro-puckering ripples along the ulnar hypothenar border whenever `CMC5` cups or fist closes tightly (`> 0.7` grip strength).
+
+---
+
+## **2.3 Dorsal Interossei (`DI 1–4`) & Inter-Metacarpal Topography**
+### *Why the Back of Your Hand Alternates Bone → Valley → Bone*
+
+Seven interosseous muscles pack neatly *between* the metacarpal shafts (`DAB` = 4 **D**orsal **AB**ductors; `PAD` = 3 **P**almar **AD**ductors—note that some bipennate interossei carry **PCSAs comparable to the entire `FDS` forearm flexors!**).
+
+* **First Dorsal Interosseous (`FDI` / *Abductor Indicis*) — The Single Biggest Dorsal Landmark:**
+  * Huge bipennate muscular wedge clamping `MC1` (ulnar rim) and `MC2` (radial rim) together into the radial base of `PP2`.
+  * **Visual Look:** Relaxed, it forms a broad gently sloped triangular pillow softening the dorsal gap between thumb and index. Pinch thumb firmly against the side of your index (**key pinch**) and it explodes upward into a **rock-hard almond-shaped egg mound right next to the index knuckle**!
+* **Dorsal Interossei `II, III, IV`:**
+  * Recessed tightly between `MC2–MC3`, `MC3–MC4`, and `MC4–MC5`.
+  * **Surface Rhythm:** Sitting slightly **below the dorsal bone/tendon crests**, they sculpt **three crisp tapering longitudinal valleys (*inter-metacarpal gutters*)** deepest near the distal metacarpal necks—creating the exact alternating light/dark ribbing across the back of real hands!
+
+> **>> [BUILD DIRECTIVE 2.3 — `FDI` Almond Wedge & Inter-Metacarpal Gutters]**
+> - Model **`FDI`** as a dedicated asymmetric almond-belly mesh bridging the **dorsal `MC1–MC2` triangle**, thickest adjacent to the radial side of `MC2` distal shaft. Drive **`+20%–30%` dorsal dome bulge** whenever `thumb-index` distance shrinks into lateral pinch or `index` abducts radially (`+X`).
+> - Set `DI2`, `DI3`, `DI4` dorsal crowns **`~1.5–3.0 mm * S` recessed beneath the adjacent metacarpal/extensor tendon peaks** (creating smooth concave troughs `~6–8 mm * S` wide fading gently out near the wrist carpus).
+
+---
+
+## **2.4 The Dorsal Extensor Apparatus, `Juncturae Tendinum` & Anatomical Snuffbox**
+### *The Real-Life Mechanical Marionette Rig Across the Back of the Hand*
+
+### **A. The 6 Dorsal Compartments & True Tendon Prevalence**
+Beneath the wrist's dorsal **extensor retinaculum** run 6 smooth synovial tunnels—producing the unmistakable cord fan on the back of the hand:
+* **`EDC` (`Extensor Digitorum Communis`):** Runs through compartment 4 to digits `II–V`. **Cadaveric truth (`100` specimens):** **`EDC` to the pinky (`EDC-V`) is completely ABSENT in `~66%` of human hands!** In those hands, the pinky is extended purely by **`EDM`** (`Extensor Digiti Minimi`, compartment 5)!
+* **`EIP` (`Extensor Indicis Proprius`):** Independent deep forearm muscle (`single tendon in ~98% of hands`) running right on the **ulnar side of `EDC-II`**, **completely lacking intertendinous links**—this is the exact anatomical cable letting humans **point one single index finger straight up while slamming the other three down!**
+* **`EDM` Dimensions (Measured Adult):** Single tendon `~1.92 mm wide × 1.32 mm thick`; when doubled (`2–3` slips), radial slip averages **`~2.52 mm` wide**, ulnar slip **`~2.32 mm` wide**!
+* **Main `EDC` Cord Relief:** Flattened oval ribbons **`~3.0–4.8 mm` wide, `~1.3–2.2 mm` proud** sitting directly over the dorsal metacarpal shafts and riding straight over the exact center of each `MCP` head. Notice when fingers curl or flex radially/ulnarly, the cords glide subtly side-to-side *only* within the tether leash of their **sagittal bands**.
+
+### **B. `Juncturae Tendinum` (`JT`) — The `2,060`-Hand Meta-Analysis**
+Short oblique/Y-shaped fibrous struts bridge **between adjacent `EDC` tendons `~15–22 mm` proximal to the `MCP` knuckles** across spaces 2, 3, and 4 (**NEVER** between thumb and index, and **NEVER** onto `EIP`!):
+* **2nd Space (`Index ↔ Middle`):** Dominated by **`JT Type 1`** *(wide, paper-thin filamentous membrane—allows free independent index lift!)*.
+* **3rd Space (`Middle ↔ Ring`):** Dominated by **`JT Type 2`** *(thicker defined diagonal band!)*.
+* **4th Space (`Ring ↔ Pinky`):** Dominated by **`JT Type 3r / 3y`** *(longest, thickest solid tendinous slip—**`13×` more frequent whenever `EDC-V` is absent!**)*.
+* **Biomechanical Consequence:** Try pressing your middle fingertip flat onto a table and lifting your **ring finger alone**—it feels welded down because **`Type 2` and `Type 3` `JT` slips physically tether the ring tendon straight to both neighbors!**
+
+### **C. The Extensor Hood (`Dorsal Aponeurosis`) & Diamond Knuckle Plateau**
+As each flattened extensor tendon crosses the `MCP` head, it explodes sideways into a **triangular fibrous sleeve (*extensor expansion / hood*)**:
+1. **Sagittal Bands:** Vertical slings anchoring the tendon left and right down to the **volar plate** (`Ch. 1.4`) so the cord stays locked dead-center over the rolling knuckle dome instead of snapping down into the valley!
+2. **Proximal-to-Distal Trifurcation:**
+   * **Central Slip:** Drops dead-center down `PP`, planting tightly onto the **dorsal base of `MP`** → straightens `PIP`.
+   * **Two Lateral Bands:** Sweep diagonally outward/downward along the dorsal flanks of `PP` (receiving **lumbrical + interosseous** wings!), dip slightly **palmarly relative to the `PIP` crest during `90°` flexion**, then swing back together over `MP` into the **conjoint terminal extensor tendon** planting on the **dorsal base of `DP`**!
+3. **Why Bent `PIP` Knuckles Look Angular, Not Round:** Between the taut flat **central slip** on top and the diverging **lateral bands** sloping down each corner sits the thin **triangular membrane**, carving that crisp **flat-topped shield/diamond silhouette** on the back of every bent finger!
+
+### **D. The Anatomical Snuffbox (*Foveola Radialis*)**
+Abduct your thumb outward—a razor-sharp **triangular shadow pit** snaps open just past the radial styloid (`Ch. 1.6`):
+* **Ulnar (Rear) Knife-Edge:** **`EPL` (`Extensor Pollicis Longus`)**—shoots straight down the forearm, **hooks `~45°` sideways around the bony pulley of *Lister’s tubercle***, and slashes sharply diagonally straight onto the dorsal base of `DP1`! *(Arguably the single most instantly recognizable tendon ridge on a real hand!)*
+* **Radial (Front) Twin Wall:** Paired parallel cords—**`EPB` (`Extensor Pollicis Brevis`) + `APL` (`Abductor Pollicis Longus`)**—running tight off the **radial styloid** directly onto the base of `MC1`/`PP1`.
+* **Pit Floor:** Sunken scaphoid + trapezium (*traversed deep inside by the radial artery!*).
+
+> **>> [BUILD DIRECTIVE 2.4 — Dorsal Tendon Fan, `JT` Bridges, Hood Trifurcation & Snuffbox]**
+> - Sweep **continuous flattened-oval ribbon meshes/displacement ridges** (`width 3.2–4.6 mm * S`, `thickness 1.5–2.2 mm * S`) from the central dorsal wrist compartment straight onto the center crest of `MCP2–MCP5` (include secondary tight parallel slip on **ulnar flank of Index** for `EIP`, and **paired `~2.4 mm * S` split cord** behind Pinky for `EDM`).
+> - Add faint oblique `JT` bridge ridges **`18 mm * S` proximal to `MCP` heads** across spaces `2` (`wide faint membrane`), `3` (`medium diagonal band`), and `4` (`strongest Y/r-shaped slip`). Couple **active ring-finger isolation drag** mildly into adjacent `MCP`/`EDC` tension (`ring lift nudges middle/pinky slightly` unless forcefully locked down!).
+> - Model the **triangular extensor hood flare** wrapping each `MCP` head + **paired lateral bands** converging along dorsal corners of `PP`/`MP` so flexed `PIP` silhouettes show a **crisp flattened dorsal plateau** flanked by angled side bevels (NOT a spherical joint bump).
+> - Carve the **anatomical snuffbox**: sweep the razor-crisp **diagonal `EPL` cord** wrapping past **Lister's tubercle** onto `DP1`, paired against the radial **`EPB`/`APL` edge** over the radial styloid, sinking a crisp triangular valley between them that **deepens sharply (`+2.0–3.5 mm * S` contrast) during thumb extension/abduction**.
+> - **Dynamic Extension Relief:** Drive tendon ridge elevation `h_tendon = h_rest + k_ext * max(0, -θ_MCP/35°) + k_load * activeExtension` so pointing the **index finger** pops `EDC-II + EIP` into sharp taut dorsal tension while fully curled knuckles flatten/bury their cords seamlessly over the bony heads!
+
+---
+
+## **2.5 The Anterior Wrist Flexor Fan (Carpal Tunnel & Guyon's Canal)**
+
+Look at the front of your own wrist and lightly curl your hand toward your forearm while pinching thumb to pinky. Five crisp landmarks appear radially → ulnarly, locking **9 long flexor tendons (`4 FDS + 4 FDP + 1 FPL`) + the median nerve** straight underneath the **transverse carpal ligament (`TCL` roof)**:
+
+1. **Radial Artery Pulse Groove:** Subtle shallow longitudinal depression between the radial styloid edge and `FCR`.
+2. **`Flexor Carpi Radialis` (`FCR`):** Thick, rounded vertical cord slightly radial of midline plunging under the trapezium ridge.
+3. **`Palmaris Longus` (`PL`):** **Blade-sharp narrow dead-center cord** splitting directly into the apex of the **palmar aponeurosis**! *(Real human entropy trivia: congenitally absent in `~10–20%` of wrists—one of the highest-variance muscles in humans; rendering a crisp subtle `PL` immediately sells anatomical realism!)*
+4. **Shallow `FDS` Tunnel Roof:** Soft slightly bulbous cushion just ulnar to `PL` where superficialis slips bundle entering the tunnel.
+5. **`Flexor Carpi Ulnaris` (`FCU`):** Strong ulnar-edge cord dropping straight into the **pisiform heel bone** (forming the medial wall of **Guyon's canal**, protecting the ulnar artery & nerve!).
+
+> **>> [BUILD DIRECTIVE 2.5 — Anterior Wrist Tendon Relief & Vertical Grooves]**
+> - Replace featureless smooth anterior wrist geometry with **subtle longitudinal cord ridges ordered strictly radial→ulnar**: slight pulse hollow → **`FCR`** (`~4.5 mm * S` wide rounded ridge) → narrow **`PL`** (`~2.8 mm * S` blade-sharp midline cord fanning smoothly into central palm apex!) → gentle `FDS` fullness → **`FCU`** (`~5 mm * S` thick ulnar rim anchoring straight into the **pisiform**!).
+> - Carve **two crisp longitudinal shallow shadow grooves** flanking `PL` (`~1.2–2.0 mm * S` deep), terminating cleanly right at the distal transverse wrist crease where the `TCL` clamps them flat. **Tighten ridges subtly during wrist flexion or hard fist grip!**
+
+---
+
+## **2.6 The Palmar Flexor Tunnel, `Camper's Chiasm` & The Pulley System**
+### *Landsmeer Excursion Math & Why a Crimp Grip Spikes Pulley Load by `36×`*
+
+Inside the palmar belly of every long finger (`II–V`) run **two braided elliptical cables** (`FDP` elliptical cross-section **`D₁ ≈ 4.10 mm × D₂ ≈ 2.05 mm`**, inserting onto a **`~29.3 ± 2.35 mm²` trapezoidal fibrocartilaginous enthesis** [`6 × 8 mm`] angled at **`30.05° ± 0.72°`** along the volar base of `DP`, `1 mm` distal to `DIP`!):
+* **`FDS` (*Superficialis*):** Splits cleanly down the middle around `FDP` inside **`PP`** (*`Camper's chiasm`*) and bolts laterally onto the waist of **`MP`** → bends **`PIP`**.
+* **`FDP` (*Profundus*):** Punches dead-straight through the split, switches to a bifascicular double-barreled profile, and bolts into **`DP`** → bends **`DIP`**!
+
+### **A. Exact Cadaveric Pulley Dimensions (`26 Human Cadaver Hands`, `2024`)**
+Without fibrous rings pinning those cords tight against bone, flexing a finger `90°` would turn the palmar skin into a tented bowstring triangle straight from wrist to fingertip! Evolution bolted them flat with **5 Annular (`A1–A5`) + 3 Cruciate (`C1–C3`) + 1 `PA` Palmar Aponeurotic pulley**:
+
+| Pulley | Measured Mean Length *(2024)* | Width × Thickness *(2024)* | Bone Anchor | Physical Role |
+| :---: | :---: | :---: | :---: | :--- |
+| **`PA`** | `~6–8 mm` | Distal palm band | Palmar fascia | Initial alignment funnel |
+| **`A1`** | **`7.11 mm`** | Flexible volar plate ring | `MCP` volar plate | Entry hinge (*site of "trigger finger"*) |
+| **`A2`** | **`16.12 mm`** *(longest!)* | **`6.25 × 3.68 mm`** | **Direct to `PP` bone!** | **#1 anti-bowstring anchor** (`~6.35 mm` distal to `MCP`) |
+| **`C1`** | Narrow X-weave | Thin elastic cross | Flexible sheath | Collapses accordion-style during curl |
+| **`A3`** | Small (`~3–4 mm`) | Flexible volar plate ring | `PIP` volar plate | Seats tendon snugly into bent `PIP` notch |
+| **`C2`** | Narrow X-weave | Thin elastic cross | Flexible sheath | Accordion clearance |
+| **`A4`** | **`5.94 mm`** | **`4.98 × 2.90 mm`** | **Direct to `MP` bone!** | **#2 anti-bowstring anchor** (mid-shaft `MP`) |
+| **`C3`** | Narrow X-weave | Thin elastic cross | Flexible sheath | Accordion clearance |
+| **`A5`** | Small (`~3–4 mm`) | Flexible volar plate ring | `DIP` volar plate | Seats tendon snugly inside bent `DIP` notch |
+
+*(**Thumb `Ray I` Pulley System:** **`A1`** [`4–8 mm`, mean `~6 mm` at `MCP`] → **`Av`** variable annular [`4–8 mm`] → critical **`Oblique` pulley** [`3–5 mm`, spiraling proximal-ulnar → distal-radial across `PP1`—essential against `FPL` bowstringing!] → **`A2`** [`5–10 mm` at `IP`].)*
+
+### **B. Landsmeer’s Excursion Theorem & Exact Moment-Arm Calculus**
+The mechanical torque leverage ($\tau = M \cdot F_{\text{tendon}}$) pulling each finger shut obeys **Landsmeer’s Law (`1961`, `An et al. 1983`)**:
+$$M(\theta) = \frac{dE}{d\theta}$$
+where **$E(\theta)$ is the longitudinal tendon excursion** (millimeters of cable pulled backward into the forearm!) as the joint rotates through angle $\theta$ (radians):
+* **Landsmeer Model I (Rigid Cylindrical Pulley Wrapping):** Tendon wraps tightly on fixed arc radius $r$ → $E = r\theta \implies M(\theta) = r = \text{const}$ *(zero bowstringing)*.
+* **Landsmeer Model III (Real Elastic Bowing Inside Pulley Tunnel):** Because soft volar plate/sheath collars yield slightly under heavy load (`y` rises mildly during curl), instantaneous moment arm **actually curves nonlinearly upward with flexion** (measured experimentally via quadratic regressions of $E(\theta)$ across `MCP`/`PIP`/`DIP`, `Franko et al. 2011`!).
+* **The Brutal `36×` Crimp Force Law (`Vigouroux et al., 2005`):**
+  * In a smooth open **slope grip**, `FDP : FDS` force ratio = **`0.88 : 1`**.
+  * In a sharp rock-climber **crimp grip** (`PIP` hyperflexed + `DIP` hyperextended), `FDP : FDS` jumps to **`1.75 : 1`**—and because the sharp angle $2\sin(\phi/2)$ bends the cable tightly over the pulley lips:
+    $$F_{\text{pulley}} = 2\, F_{\text{tendon}} \sin\!\left(\frac{\phi_{\text{deflection}}}{2}\right)$$
+    **radial outward burst force on `A2` skyrockets `36×` higher (`A4` jumps `4×`!)**—literally why rock climbers hear an audible **gunshot pop** rupturing `A2` straight off the bone!
+
+> **>> [BUILD DIRECTIVE 2.6 — Pulley-Locked Palmar Geometry & `36×` Bowstring Constraint]**
+> - **Hard-clamp palmar longitudinal midline contour** beneath **`A2` (`s = 0.16–0.56` along `PP`)** and **`A4` (`s = 0.35–0.65` along `MP`)** strictly parallel to the underlying bone shafts (maximum radial clearance clamped to **`r_pulley = bonePalmarY + tendonHalfThick + pulleyWall`**)—**ZERO hammock bowing, ZERO smooth banana arc spanning across joints!**
+> - Allow tiny outward palmar tendon lift (**`+0.3–1.0 mm * S` gentle `Landsmeer Model III` shift**) **strictly** inside flexible zones **`A1` / `C1–A3` / `C2–C3–A5`** proportional to $\sin(\phi_{\text{joint}}/2)$, producing crisp straight segments colliding into **tight notched hinge folds** directly at the joint creases!
+> - **For Thumb (`Ray I`):** Clamp `FPL` midline tightly across the **`Oblique` pulley band** spiraling across `PP1` so bending the thumb IP crease pinches cleanly instead of sweeping in a hollow curved bridge!
+
+---
+
+## **2.7 Dynamic Tendon–Muscle Coupling Matrix (Live Pose Drivers)**
+
+Never sculpt static muscles frozen in Open Hand! Wire these **six coupled biomechanical drivers** directly into your animation loop (using normalized joint angles `0→1`):
+
+| Trigger Pose / Motion | Active Primary Units | Exact Visible Geometric Response |
+| :--- | :--- | :--- |
+| **Isolated Point (`II` straight, `III–V` curled)** | `EIP` + `EDC-II` firing | Dorsal index twin cord snaps **`+1.5–2.2 mm * S` sharper**, deepening flanking valleys; `JT` pulls **slightly less** on `III` than `IV` would. |
+| **Thumb Opposition / OK Sign** | `OP` + `APB` + `FPB` + `FDI` | **Thenar dome expands `+18%–25%` outward** (constant-volume $t \uparrow$ as $L \downarrow$) + **radial border rounds sharply**, tightening the curved crease wall. |
+| **Lateral Key Pinch (`Thumb → Side of Index`)** | `Adductor Pollicis` + **`FDI`** | Dorsal almond **`FDI` belly surges `+25%–35%` proud** beside `MC2`; palmar first web firms hard and convex. |
+| **Wide Thumb Extension / Hitchhiker** | **`EPL` + `EPB` + `APL`** | Diagonal **`EPL` ridge slashes razor-sharp** off Lister’s tubercle, hollowing a **deep crisp triangular anatomical snuffbox pit**. |
+| **Hard Fist / Cupping** | `FDS/FDP` + `ODM/ADM` + `PB` + `FCU/FCR/PL` | **Hypothenar bunches palmarly**, faint vertical **`Palmaris Brevis` dimples** ripple ulnarly, **anterior wrist flexor cords pop `+1.2–2.0 mm * S` taut**, dorsal `EDC` cords smooth flat tightly across protruding knuckle blocks. |
+| **`90°` `PIP` Bend (Claw / Fist)** | **Central Slip + Lateral Bands** | Dorsal `PP→MP` transition resolves into a **flat-topped diamond/shield plateau**, lateral corner bevels crisp from pulled **lateral bands** sliding slightly palmarly. |
+
+> **>> [BUILD DIRECTIVE 2.7 — Continuous Pose-Driven Muscular/Tendinous Deformation Rig]**
+> - Bind all **six drivers above** via continuous normalized activation functions `act = smoothstep(angle)` (filtered gently with fast attack / slight decay damping so contractions snap alive without harsh robotic pop!).
+> - Couple **passive `juncturae tendinum` drag**: flexing/extending `Ring (IV)` applies subtle sympathetic **`10%–20%` pull coupling** onto neighboring `EDC-III` and `EDM/EDC-V` tendon ridge tension heights (visible subtle tension ripple even when locked!).
+> - Scale dorsal tendon lateral drift slightly during hard finger splay/adduction (`≤ ±1.5 mm * S`, strictly **clamped by MCP sagittal band leash** so cords NEVER fall sideways off the knuckle crest!).
+
+---
+
+## **2.8 Chapter 2 Verification Protocol (Muscular, Tendinous & Pulley Audit)**
+
+Render strictly in **untextured matte clay** under a single crisp **`30°` raking directional light** (harsh side shadows reveal fake flatness instantly!) and audit these **six checkpoints**:
+
+1. **Palmar View (`Open` + `OK`):** Distinct **sunken triangular central bowl** flanked by a **towering teardrop thenar dome encroaching `>50%` over the wrist carpal tunnel (`7:1` ratio!)** and a **slimmer elongated hypothenar loaf** terminating cleanly at the **pisiform heel**. Does the thenar **physically swell thicker** when swinging into OK sign?
+2. **Dorsal `FDI` & Snuffbox Check (Radial-Dorsal `3/4`):** Pinch thumb toward index → does a **firm almond `FDI` belly pop** beside `MC2`? Flare thumb wide back → does the **diagonal `EPL` cord slash off Lister's tubercle**, carving a crisp **triangular snuffbox shadow**?
+3. **Anterior Wrist Check:** Are **`FCR`, blade-sharp central `PL`, and pisiform-anchored `FCU`** readable as subtle crisp vertical cords split by shallow twin shadow grooves ending cleanly at the distal wrist crease?
+4. **Dorsal Extensor Fan Check (`Open` + `Pointing`):** Do **flattened `3–4.5 mm` oval tendon cords** (`NOT` thin wires or painted stripes!) fan cleanly dead-center across each metacarpal → knuckle crest, flanked by **recessed inter-metacarpal valleys**, linked by subtle **`JT` oblique bridges** behind knuckles `2–4`—and does **pointing the index snap `EDC-II/EIP` razor taut**?
+5. **Extensor Hood Diamond Check (`Claw` / `90°` `PIP`):** Look closely across the back of any `90°`-bent `PIP` knuckle—does it form a **flattened shield/diamond plateau** bordered by crisp lateral-band corner bevels rather than a smooth balloon dome?
+6. **Pulley-Line Flexion Check (`Side Profile of Fist`):** Trace your eye down the palmar underside of `PP` (`A2`) and `MP` (`A4`)—do both bone segments stay **razor-straight and taut**, folding sharply **exclusively at `A1`, `A3`, `A5`**, with zero hammock-curving bowstrings?
+
+---
+
+Chapter 2 is locked and loaded from ATP hydrolysis up to `36×` rock-climber pulley physics. Want to dive straight into **Chapter 3 (rewritten in this exact combined science + inline `>> [BUILD DIRECTIVE]` format!)**, or jump ahead to **Chapter 4: Vascular & Neural Topography** (Poiseuille fluid dynamics, Murray's Law branching trees, venous valve nodules, and gravitational hydrostatic distension)?
